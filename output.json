@@ -1,0 +1,169 @@
+{
+  "file": {
+    "path": "C:\\Users\\diego\\.projects\\code\\cpp\\CLU alpha 1.0/samples/visualregex.exe",
+    "valid_pe": true,
+    "architecture": "x64",
+    "timestamp": 1766792473,
+    "entry_point": 4389
+  },
+  "sections": [
+    {
+      "name": ".text",
+      "size": 1350656,
+      "virtualAddress": 4096,
+      "virtualSize": 1350208,
+      "entropy": 5.78604,
+      "flags": ["read", "execute"]
+    },
+    {
+      "name": ".data",
+      "size": 18944,
+      "virtualAddress": 1355776,
+      "virtualSize": 18464,
+      "entropy": 4.84067,
+      "flags": ["read", "write"]
+    },
+    {
+      "name": ".rdata",
+      "size": 198144,
+      "virtualAddress": 1376256,
+      "virtualSize": 197736,
+      "entropy": 5.52814,
+      "flags": ["read"]
+    },
+    {
+      "name": "/4",
+      "size": 512,
+      "virtualAddress": 1576960,
+      "virtualSize": 4,
+      "entropy": 0,
+      "flags": ["read", "write"]
+    },
+    {
+      "name": ".pdata",
+      "size": 52224,
+      "virtualAddress": 1581056,
+      "virtualSize": 52044,
+      "entropy": 6.08707,
+      "flags": ["read"]
+    },
+    {
+      "name": ".xdata",
+      "size": 56320,
+      "virtualAddress": 1634304,
+      "virtualSize": 56180,
+      "entropy": 4.25958,
+      "flags": ["read"]
+    },
+    {
+      "name": ".bss",
+      "size": 0,
+      "virtualAddress": 1691648,
+      "virtualSize": 62316,
+      "entropy": 0,
+      "flags": ["read", "write"]
+    },
+    {
+      "name": ".idata",
+      "size": 19968,
+      "virtualAddress": 1757184,
+      "virtualSize": 19644,
+      "entropy": 5.17444,
+      "flags": ["read", "write"]
+    },
+    {
+      "name": ".CRT",
+      "size": 512,
+      "virtualAddress": 1777664,
+      "virtualSize": 96,
+      "entropy": 0.327161,
+      "flags": ["read", "write"]
+    },
+    {
+      "name": ".tls",
+      "size": 512,
+      "virtualAddress": 1781760,
+      "virtualSize": 16,
+      "entropy": 0,
+      "flags": ["read", "write"]
+    },
+    {
+      "name": ".reloc",
+      "size": 2560,
+      "virtualAddress": 1785856,
+      "virtualSize": 2264,
+      "entropy": 5.18597,
+      "flags": ["read"]
+    },
+    {
+      "name": "/14",
+      "size": 1536,
+      "virtualAddress": 1789952,
+      "virtualSize": 1136,
+      "entropy": 1.81077,
+      "flags": ["read"]
+    },
+    {
+      "name": "/29",
+      "size": 1404928,
+      "virtualAddress": 1794048,
+      "virtualSize": 1404889,
+      "entropy": 5.97621,
+      "flags": ["read"]
+    },
+    {
+      "name": "/41",
+      "size": 23552,
+      "virtualAddress": 3198976,
+      "virtualSize": 23489,
+      "entropy": 4.7198,
+      "flags": ["read"]
+    },
+    {
+      "name": "/55",
+      "size": 424448,
+      "virtualAddress": 3223552,
+      "virtualSize": 424232,
+      "entropy": 5.63247,
+      "flags": ["read"]
+    },
+    {
+      "name": "/67",
+      "size": 89088,
+      "virtualAddress": 3649536,
+      "virtualSize": 89040,
+      "entropy": 4.46245,
+      "flags": ["read"]
+    },
+    {
+      "name": "/80",
+      "size": 27648,
+      "virtualAddress": 3739648,
+      "virtualSize": 27238,
+      "entropy": 5.04437,
+      "flags": ["read"]
+    },
+    {
+      "name": "/91",
+      "size": 12800,
+      "virtualAddress": 3768320,
+      "virtualSize": 12454,
+      "entropy": 4.88503,
+      "flags": ["read"]
+    },
+    {
+      "name": "/107",
+      "size": 2048,
+      "virtualAddress": 3784704,
+      "virtualSize": 1715,
+      "entropy": 5.61317,
+      "flags": ["read"]
+    }
+  ],
+  "imports": [
+    {
+      "dll": "libgcc_s_seh-1.dll",
+      "functions": ["_Unwind_Resume"]
+    }
+  ]
+}

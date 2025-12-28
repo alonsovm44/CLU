@@ -1,0 +1,117 @@
+Notas:
+- CLU no busca reemplazar herramientas de reversing profundo.
+- CLU prioriza claridad, exploración y comprensión humana.
+- Cada feature debe reducir carga cognitiva o revelar patrones invisibles.
+
+CLU – Lista de Features (ordenadas por complejidad)
+
+    IMPLEMENTADO
+    
+1. Visualización básica del ejecutable
+   - Núcleo central representando el .exe
+   - Secciones como nodos alrededor
+   - Tamaño de sección mapeado a radio
+   - Entropía mapeada a color
+
+2. Hover informativo
+   - Tooltip al pasar el mouse por una sección
+   - Nombre de la sección
+   - Tamaño en bytes
+   - Entropía numérica
+   - Flags (R / W / X)
+
+3. Selección fija por click
+   - Click sobre una sección para fijarla
+   - Resaltado visual persistente
+   - Click en vacío para deseleccionar
+
+4. Panel lateral con información extendida
+   - Panel fijo en el lado derecho
+   - Información detallada de la sección seleccionada
+   - Interpretación humana de la entropía
+   - Separación clara entre hover (rápido) y selección (profundo)
+
+5. Ventana redimensionable
+   - Soporte para resize
+   - Recentrado automático del sistema
+   - Adaptación a diferentes resoluciones
+
+6. Navegación libre (pan)
+   - Arrastrar con mouse para mover el sistema
+   - Movimiento suave del “universo” visual
+
+7. Zoom interactivo
+   - Zoom con la rueda del mouse
+   - Zoom centrado en el cursor
+   - Límites mínimos y máximos de escala
+
+    NO IMPLEMENTADO
+
+8. Heurísticas básicas visibles
+   - Detección de secciones ejecutables
+   - Indicios de posible empaquetado (entropía alta)
+   - Señales de escritura en secciones críticas
+   - Mostrar heurísticas sin juicios definitivos
+
+9. Imports como información contextual
+   - Mostrar imports asociados al ejecutable
+   - Relación conceptual entre secciones e imports
+   - Distinguir carga estática vs dinámica (cuando sea posible)
+
+10. Visualización de imports como flujos
+    - Líneas animadas representando dependencias
+    - Flujo desde el ejecutable hacia DLLs externas
+    - Grosor y color según tipo de dependencia
+
+11. Narrativa automática básica
+    - Texto descriptivo del ejecutable
+    - Explicación de estructura general
+    - Lenguaje humano, no técnico extremo
+
+12. Narrativa configurable por perfil
+    - Modo educativo
+    - Modo técnico
+    - Modo seguridad / análisis
+    - Mismo binario, distintas lecturas
+
+13. Comparación entre ejecutables
+    - Cargar dos análisis (dos JSON)
+    - Resaltar diferencias en secciones
+    - Detectar cambios estructurales
+    - Útil para versiones, malware, modificaciones
+
+14. Timeline / capas de complejidad
+    - Vista por niveles (estructura, dependencias, comportamiento)
+    - Activar/desactivar capas visuales
+    - Reducción de saturación cognitiva
+
+15. Perfilado de riesgo visual
+    - Score visual no intrusivo
+    - Resaltado de patrones inusuales
+    - Nunca sentencias absolutas
+
+16. Mini-mapa del ejecutable
+    - Vista global simplificada
+    - Navegación rápida
+    - Click para enfocar zonas
+
+17. Exportación de informes
+    - Exportar narrativa a texto / Markdown / PDF
+    - Útil para reportes y documentación
+    - Enfoque explicativo, no forense puro
+
+18. Presets y plantillas de análisis
+    - Configuraciones guardadas
+    - Estilos visuales
+    - Reglas activas por perfil
+
+19. Comparación histórica (versiones)
+    - Evolución de un mismo ejecutable
+    - Cambios a lo largo del tiempo
+    - Análisis de crecimiento o complejidad
+
+20. Ecosistema de reglas extendible
+    - Reglas personalizadas
+    - Posible marketplace o repositorio
+    - Comunidad compartiendo interpretaciones
+

@@ -1,0 +1,111 @@
+DEVLOG.txt
+CLU Visualizer
+==============================
+
+Project: CLU – PE Analysis Tool & Visualizer
+Author: Alonso Velázquez Morfin
+Start: 2025
+Status: Stable (Alpha)
+
+--------------------------------------------------
+[2025-12-XX] Initial Visualizer Integration
+--------------------------------------------------
+- Integrated CLU (C++ PE analyzer) with LÖVE-based visualizer.
+- Implemented internal console to execute CLU from GUI.
+- Initial JSON loading and section visualization implemented.
+
+Issues discovered:
+- Path handling relied on relative paths.
+- Visualizer assumed working directory incorrectly.
+- JSON loading was fragile and caused crashes on invalid data.
+
+--------------------------------------------------
+[2025-12-XX] External Process Execution (Windows GUI)
+--------------------------------------------------
+- Identified that os.execute behaves differently in LÖVE GUI vs cmd.exe.
+- CLU was not reliably executed from the visualizer.
+- Fixed by forcing execution through:
+    cmd /c start "" /wait
+
+Result:
+- CLU now executes reliably from the GUI.
+- Analysis pipeline works identically to manual execution.
+
+--------------------------------------------------
+[2025-12-XX] Path Resolution & Portability Fixes
+--------------------------------------------------
+- Removed all assumptions about current working directory.
+- Switched to explicit path resolution using:
+    love.filesystem.getSourceBaseDirectory()
+- Unified rule:
+    - clu.exe and output.json always live in CLU/
+    - visualizer always reads output.json from that directory
+- Input executable paths are resolved explicitly.
+
+Result:
+- Visualizer no longer breaks when launched from different locations.
+- Manual and GUI execution now use the same analysis data.
+
+--------------------------------------------------
+[2025-12-XX] JSON Robustness & Crash Fixes
+--------------------------------------------------
+- Fixed crash caused by assuming json.decode always succeeds.
+- Added validation:
+    - JSON file existence
+    - JSON parse success
+    - Required fields (sections, file metadata)
+- buildNodes() now safely handles missing or invalid data.
+
+Result:
+- Visualizer no longer crashes on malformed or missing analysis output.
+- Graceful error messages displayed instead.
+
+--------------------------------------------------
+[2025-12-XX] Import Table Parsing Hardening (C++)
+--------------------------------------------------
+- Discovered garbage imports when analyzing certain executables (e.g. mv.exe).
+- Root cause:
+    - Packed / obfuscated PE files with invalid import tables.
+    - Parser trusted import structures too much.
+
+Fixes applied:
+- Added printable ASCII validation for:
+    - DLL names
+    - Function names
+- Added safety guards on thunk iteration.
+- Discarded invalid import descriptors.
+- Only valid, readable imports are exported to JSON.
+
+Result:
+- No more garbage DLL names or binary strings in JSON.
+- Parser now tolerates packed / malformed PE files.
+- Visualizer remains stable even on hostile binaries.
+
+--------------------------------------------------
+[2025-12-XX] Stability Milestone
+--------------------------------------------------
+- Full analysis pipeline confirmed stable:
+    CLU (C++) → JSON → Visualizer (Lua/LÖVE)
+- GUI execution matches command-line behavior.
+- Visualizer handles:
+    - missing JSON
+    - invalid JSON
+    - packed binaries
+    - unusual PE layouts
+
+Current status:
+- Stable Alpha
+- Ready for further feature development (heuristics, caching, UX improvements).
+
+--------------------------------------------------
+Notes
+--------------------------------------------------
+This project intentionally avoids using external PE parsing libraries.
+All parsing logic is manual by design, for learning and experimentation.
+
+The focus is on robustness, transparency, and visualization,
+not on signature-based malware detection.
+
+--------------------------------------------------
+End of DEVLOG
+--------------------------------------------------
